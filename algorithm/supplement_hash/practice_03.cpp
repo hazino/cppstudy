@@ -1,23 +1,42 @@
-// Platform: Programmers (C++17)
-// Problem: 베스트앨범
-// URL: https://school.programmers.co.kr/learn/courses/30/lessons/42579
-// 첫 풀이는 온라인 편집기에서 직접 작성하고 이후 이 파일에 기록한다.
-// First Approach:
-// 상태 또는 자료구조의 의미:
-// Time / Space Complexity:
-// Edge Cases:
-// Result / 힌트 사용 여부 / Retry Date:
-
 #include <string>
 #include <vector>
-#include <stdexcept>
+#include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
+map<string,ll> chk_gen;
 
+struct SongCompare {
+    bool operator()(const pair<ll, int>& a,
+                    const pair<ll, int>& b) const {
+        if (a.first != b.first) {
+            return a.first > b.first;  // 재생 횟수 내림차순
+        }
+        return a.second < b.second;   // 인덱스 오름차순
+    }
+};
+
+map<string, set<pair<ll, int>, SongCompare>> playlists;
 vector<int> solution(vector<string> genres, vector<int> plays) {
-    // TODO: 직접 구현한다. 아래 예외는 구현 후 제거한다.
-    // 미구현 상태를 정답이나 성공 실행으로 오해하지 않도록 실패시킨다.
-    throw logic_error("TODO: not implemented");
+    vector<int> answer;
+    int sz = genres.size();
+    for(int i = 0; i <sz; i++) {
+        chk_gen[genres[i]] += plays[i];
+        playlists[genres[i]].insert({plays[i], i});
+    }
+    vector<pair<string, ll>> chk_genres(
+        chk_gen.begin(), chk_gen.end()
+    );
+    sort(chk_genres.begin(), chk_genres.end(),
+         [](const pair<string, ll>& a, const pair<string, ll>& b) {
+             return a.second > b.second;
+         });
+    for(auto n : chk_genres) {
+        auto genre = n.first;
+        int count = 0;
+        for (const auto& [playCount, index] : playlists[genre]) {
+            answer.push_back(index);
+            if (++count == 2) break;
+        }
+    }
+    return answer;
 }
-
-// 온라인 제출에는 main()을 넣지 않는다.
-// 로컬 검증이 필요하면 별도의 main()에서 공식 예제와 경계 사례를 호출한다.
