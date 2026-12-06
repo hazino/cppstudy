@@ -1,5 +1,18 @@
 # 문제 링크 점검 이력
 
+## 보충 과정 점검 — 2026-12-06 (Asia/Seoul)
+
+웹 도구로 다음 공식 문제 페이지의 제목·본문·C++ 시작 코드를 확인했다. 계정별 실행과 제출은 확인하지 않았다.
+
+| 과정 | 문제 | 공식 링크 |
+|---|---|---|
+| supplement_hash | 완주하지 못한 선수 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/42576) |
+| supplement_hash | 전화번호 목록 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/42577) |
+| supplement_hash | 베스트앨범 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/42579) |
+| supplement_dp | 정수 삼각형 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/43105) |
+| supplement_dp | 등굣길 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/42898) |
+| supplement_dp | 땅따먹기 | [문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/12913) |
+
 2026-10-18부터 현행 학습 문제는 모두 Programmers다. 아래 2026-10-05 목록은 당시 접속 점검 기록이며 이후 교체된 문제와 파일 연결은 현재 과제를 의미하지 않는다. 현행 목록은 각 날짜 README를 따른다.
 
 ## 최초 점검 — 2026-10-05 (Asia/Seoul)

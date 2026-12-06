@@ -1,8 +1,10 @@
 # C++ 코딩테스트 준비 (현대모비스 SW)
 
-## 해시 보충 학습
+## 해시·DP 보충 학습
 
 [해시 3문제 과정](supplement_hash/README.md)을 추가했다. Day 13 이후 1·2번을 풀고, Day 15 약점 문제 한 슬롯에서 3번을 연습한다. 해시 출제 빈도가 낮다는 판단으로 제외하지 않는다.
+
+2026-12-06 보충: 해시는 [개념·손코딩 드릴](supplement_hash/CONCEPTS.md)을 보강했고, [DP 응용 3문제 과정](supplement_dp/README.md)을 추가했다. 권장 순서는 해시 3문제 → DP 3문제 → 시간 제한 모의시험이다. 개념 자료와 첫 풀이용 시작 코드를 제공하며 정답은 포함하지 않는다.
 
 2026-09-28부터 하루 약 **2시간**, C++17로 준비한다. 기본~중급 문제를 대상으로 구현/Simulation 및 BFS/DFS/Dijkstra를 중점 학습한다.
 
@@ -29,7 +31,7 @@ cd 20260930_day03_bfs_dfs && ../run.sh bfs_dfs.cpp input.txt
 
 ## 필수 범위
 
-구현 / Simulation / BFS / DFS / Dijkstra를 우선하며 Binary Search / Priority Queue / Greedy도 반복한다. DP / Backtracking은 기본만 학습한다. LIS/LCS, 고급 DP, Segment Tree, Trie는 필수 및 실전 출제 범위에서 제외한다. 기존 dp2.cpp와 위상 정렬 코드는 과거 참고자료로 보존하며 오늘의 과제로 요구하지 않는다. N-Queen은 선택이다.
+구현 / Simulation / BFS / DFS / Dijkstra를 우선하며 Binary Search / Priority Queue / Greedy도 반복한다. DP는 기본 과정 후 supplement_dp에서 경로 최댓값·경우의 수·직전 선택 상태를 보충한다. Backtracking은 기본만 학습한다. LIS/LCS, 고급 DP, Segment Tree, Trie는 이번 학습 계획의 필수 범위에서 제외한다. 실제 시험에서 출제되지 않는다는 의미는 아니다. 기존 dp2.cpp와 위상 정렬 코드는 과거 참고자료로 보존하며 오늘의 과제로 요구하지 않는다. N-Queen은 선택이다.
 
 ## 플랫폼별 제출과 로컬 검증
 
