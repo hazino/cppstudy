@@ -1,23 +1,27 @@
-// Platform: Programmers (C++17)
-// Problem: 땅따먹기
-// URL: https://school.programmers.co.kr/learn/courses/30/lessons/12913
-// 첫 풀이는 온라인 편집기에서 직접 작성하고 이후 이 파일에 기록한다.
-// First Approach:
-// 상태 또는 자료구조의 의미:
-// Time / Space Complexity:
-// Edge Cases:
-// Result / 힌트 사용 여부 / Retry Date:
-
-#include <string>
-#include <vector>
-#include <stdexcept>
+#include <bits/stdc++.h>
 using namespace std;
+int solution(int m, int n, vector<vector<int>> puddles) {
+    const int MOD = 1'000'000'007;
+    // 함수 호출마다 초기화
+    vector<vector<bool>> waters(n, vector<bool>(m, false));
+    vector<vector<long long>> dp(n, vector<long long>(m, 0));
+    for (const auto& p : puddles) {
+        waters[p[1] - 1][p[0] - 1] = true;
+    }
+    dp[0][0] = 1;  // 시작점에 있는 방법은 1가지
 
-int solution(vector<vector<int>> land) {
-    // TODO: 직접 구현한다. 아래 예외는 구현 후 제거한다.
-    // 미구현 상태를 정답이나 성공 실행으로 오해하지 않도록 실패시킨다.
-    throw logic_error("TODO: not implemented");
+    for (int row = 0; row < n; row++) {
+        for (int col = 0; col < m; col++) {
+            if (waters[row][col]) continue;
+            if (row == 0 && col == 0) continue;
+            if (row > 0) {
+                dp[row][col] += dp[row - 1][col];
+            }
+            if (col > 0) {
+                dp[row][col] += dp[row][col - 1];
+            }
+            dp[row][col] %= MOD;
+        }
+    }
+    return dp[n - 1][m - 1];
 }
-
-// 온라인 제출에는 main()을 넣지 않는다.
-// 로컬 검증이 필요하면 별도의 main()에서 공식 예제와 경계 사례를 호출한다.
