@@ -1,68 +1,34 @@
 #include<bits/stdc++.h>
 using namespace std;
-bool visited[100005];
 int val = -1;
-using pii = pair<int,int>;
 vector<vector<int>> adj;
-
-void dfs(const vector<vector<int>>& adj, int cur, int idx, int dest) {
-    if(cur == dest) {       
-        if(val == -1) val = idx;
-        else if (val > idx) val = idx; 
-        return;
-    }
-    
-    for(auto road : adj[cur]) {
-        if(visited[road] == false) {
-            visited[road] = true;
-            dfs(adj, road, idx+1, dest);            
-            visited[road] = false;            
-        } 
-    }
-}
 
 vector<int> solution(int n, vector<vector<int>> roads, vector<int> sources, int destination) {
     vector<int> answer;
-    memset(visited,0,sizeof(visited));
+    vector<int> dist;
+    dist.assign(n+1,-1);
     adj.clear();
-    adj.reserve(500000);
-    queue<pair<int,int>> q;
+    adj.assign(n + 1, {});
     for(auto road : roads) {
         adj[road[0]].push_back(road[1]);        
         adj[road[1]].push_back(road[0]);
     }
-    // for(auto n : sources) {
-    //     visited[n] = true;
-    //     val =  -1;      
-    //     dfs(adj, n, 0, destination);
-    //     answer.push_back(val);
-    //     visited[n] = false;      
-    // }
+    dist[destination] = 0;
 
-    for(auto n : sources) {
-        bool solved = false;
-        int val = 1e7;
-        q.push({n,0});
-        memset(visited,0,sizeof(visited));
-        visited[n] = true;
-
-        while(!q.empty()) {
-            auto [cur, cnt] = q.front();
-            q.pop();
-            if(cur == destination) {
-                if(val > cnt) val =cnt;
-                solved = true;
-            }
-            for(auto road : adj[cur]) {                
-                if(visited[road] == false) {
-                    visited[road] = true;
-                    q.push({road,cnt+1});
-                } 
-            }
+    queue<int> q;
+    q.push(destination);
+    while(!q.empty()) {
+        auto cur = q.front();
+        q.pop();
+        
+        for(auto nxt : adj[cur]) {
+            if(dist[nxt] != -1) continue;
+            dist[nxt] = (dist[cur]+1);
+            q.push(nxt);
         }
-        if(!solved) answer.push_back(-1);
-        else  answer.push_back(val);
-        cout << endl;
+    }
+    for(auto n :sources) {
+        answer.push_back(dist[n]);
     }
     
     return answer;
