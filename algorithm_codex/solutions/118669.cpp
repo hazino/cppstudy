@@ -43,3 +43,4 @@ int solution(int n, int s, int a, int b, vector<vector<int>> fares) {
     }
     return static_cast<int>(answer);
 }
+
